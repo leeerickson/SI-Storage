@@ -38,7 +38,8 @@ $qrsi_render = function ( $l, $wide ) {
 	$l = array_merge( array( 'kind' => 'container', 'title' => '', 'location' => '', 'url' => '', 'code' => '', 'number' => 0, 'dest' => '' ), $l );
 	?>
 	<div class="label<?php echo $wide ? ' is-wide' : ''; ?><?php echo 'place' === $l['kind'] ? ' is-place' : ''; ?>">
-		<div class="label-qr"><div class="qrsi-qr" data-qrsi-qr="<?php echo esc_attr( $l['url'] ); ?>"></div></div>
+		<?php $qrsi_qr = QRSI_QR::placeholder( $l['url'] ); ?>
+		<div class="label-qr"><div class="qrsi-qr" <?php echo $qrsi_qr['attrs']; // phpcs:ignore WordPress.Security.EscapeOutput -- escaped in QRSI_QR. ?>><?php echo $qrsi_qr['html']; // phpcs:ignore WordPress.Security.EscapeOutput -- SVG made by php-qrcode. ?></div></div>
 		<div class="label-main">
 			<div class="label-text">
 				<?php if ( 'place' === $l['kind'] ) : ?>
