@@ -1,0 +1,12 @@
+{
+	"name": "leeerickson/si-storage",
+	"description": "Records the server-side libraries bundled in lib/. To update them: composer update --no-dev, then copy src/ and the licence files from vendor/chillerlan/* into lib/.",
+	"type": "wordpress-plugin",
+	"license": "GPL-3.0-or-later",
+	"require": {
+		"chillerlan/php-qrcode": "5.0.5"
+	},
+	"config": {
+		"platform": { "php": "7.4.0" }
+	}
+}

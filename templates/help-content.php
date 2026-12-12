@@ -376,7 +376,8 @@ $qrsi_toc       = array(
 				<tr><td>A product barcode</td><td>If one item has that barcode, it opens (“Found in Garage tote”). Otherwise a sheet shows where it’s already stored, and lets you add it to a box.</td></tr>
 			</table>
 			<h3>Label won’t scan?</h3>
-			<p>Tap <span class="ui">Type the code instead</span> and type the 10 characters printed under the QR code. Spaces and capitals don’t matter. You can type a product barcode number here too.</p>
+			<p>Tap <span class="ui">Type the code</span> and type the 10 characters printed under the QR code. Spaces and capitals don’t matter. You can type a product barcode number here too.</p>
+			<p>Or tap <span class="ui">Scan a photo</span> and take or choose a photo of the label. This helps when the label is on a high shelf or at the back of a cupboard: hold the phone up, take the picture, and the app reads it from the photo. It reads product barcodes too.</p>
 			<h3>Messages you might see</h3>
 			<ul>
 				<li><b>“No box or place uses this label. It may have been replaced.”</b> The box was deleted, or its label was replaced with a new one.</li>
@@ -831,7 +832,7 @@ $qrsi_toc       = array(
 					<li>Your site must use https://.</li>
 					<li>If you blocked camera access, allow it: in Chrome tap the icon left of the address → Permissions → Camera. On iPhone go to Settings → Safari → Camera.</li>
 					<li>Close other apps using the camera.</li>
-					<li>You can always tap <span class="ui">Type the code instead</span>.</li>
+					<li>You can always tap <span class="ui">Scan a photo</span> or <span class="ui">Type the code</span>.</li>
 				</ul>
 			</div></details>
 			<details><summary>A label says “Label not found”</summary><div>

@@ -166,7 +166,8 @@ $qrsi_count = count( $containers );
 						<?php endif; ?>
 					</div>
 					<?php if ( $options['qr'] && $qrsi_c['url'] ) : ?>
-						<div class="qr qrsi-qr" data-qrsi-qr="<?php echo esc_attr( $qrsi_c['url'] ); ?>"></div>
+						<?php $qrsi_qr = QRSI_QR::placeholder( $qrsi_c['url'] ); ?>
+						<div class="qr qrsi-qr" <?php echo $qrsi_qr['attrs']; // phpcs:ignore WordPress.Security.EscapeOutput -- escaped in QRSI_QR. ?>><?php echo $qrsi_qr['html']; // phpcs:ignore WordPress.Security.EscapeOutput -- SVG made by php-qrcode. ?></div>
 					<?php endif; ?>
 				</div>
 
