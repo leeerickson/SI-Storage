@@ -320,6 +320,14 @@ class QRSI_Container {
 			. '<rect x="14.6" y="12.9" width="3.4" height="3.4" rx=".6" fill="' . $color . '" stroke="none"/></svg>';
 	}
 
+	/**
+	 * The app icon in colour: Recital Show Player's tile and spike-tape strips with a QR corner. Used as the
+	 * brand mark on screen; printed labels and the admin menu keep the single-colour box (logo_svg).
+	 */
+	public static function tile_svg() {
+		return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" aria-hidden="true"><rect x="16" y="16" width="480" height="480" rx="100" fill="#1A1F33"/><g transform="rotate(-5 256 256)"><rect x="92" y="142" width="248" height="58" rx="9" fill="#F4C200"/><rect x="158" y="232" width="262" height="58" rx="9" fill="#E8528A"/><rect x="110" y="322" width="246" height="58" rx="9" fill="#1BA8BC"/></g><rect x="352" y="98" width="80" height="80" rx="14" fill="#F2F3F8"/><rect x="368" y="114" width="48" height="48" rx="6" fill="#1A1F33"/><rect x="379" y="125" width="26" height="26" rx="4" fill="#F2F3F8"/></svg>';
+	}
+
 	public static function menu_icon() {
 		// WordPress recolours data-URI SVG menu icons to match the admin colour scheme.
 		return 'data:image/svg+xml;base64,' . base64_encode( self::logo_svg( '#a7aaad' ) ); // phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions
