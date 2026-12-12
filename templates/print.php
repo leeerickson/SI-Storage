@@ -75,14 +75,14 @@ $qrsi_render = function ( $l, $wide ) {
 	<meta name="viewport" content="width=device-width, initial-scale=1">
 	<title><?php esc_html_e( 'QR Labels – SI Storage', 'qr-storage-inventory' ); ?></title>
 	<style>
-		:root { --ink: #0b1220; --muted: #5b6577; --brand: #0f6e66; }
+		:root { --ink: #0e1119; --muted: #5b6577; --brand: #4338ca; }
 		* { box-sizing: border-box; }
 		body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; color: var(--ink); background: #eef0f3; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 
 		.toolbar { position: sticky; top: 0; z-index: 2; display: flex; gap: 14px; align-items: center; flex-wrap: wrap; padding: 10px 20px; background: var(--ink); color: #fff; font-size: 14px; }
 		.toolbar .brand { display: flex; align-items: center; gap: 8px; font-weight: 650; margin-right: 4px; }
 		.toolbar .brand svg { width: 20px; height: 20px; }
-		.toolbar button { font: inherit; font-weight: 600; padding: 7px 16px; border-radius: 8px; border: 0; background: #3fb8a9; color: #04211e; cursor: pointer; }
+		.toolbar button { font: inherit; font-weight: 600; padding: 7px 16px; border-radius: 8px; border: 0; background: #8f89ff; color: #0d0f1e; cursor: pointer; }
 		.toolbar select, .toolbar input { font: inherit; padding: 5px 8px; border-radius: 8px; border: 1px solid rgba(255,255,255,.2); background: rgba(255,255,255,.08); color: #fff; }
 		.toolbar input { width: 4.2em; }
 		.toolbar select option { color: #000; }

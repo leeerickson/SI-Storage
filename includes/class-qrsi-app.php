@@ -183,8 +183,8 @@ class QRSI_App {
 				'scope'            => self::pretty() ? self::url() : home_url( '/' ),
 				'display'          => 'standalone',
 				'orientation'      => 'portrait',
-				'background_color' => '#f1f4f3',
-				'theme_color'      => '#f1f4f3',
+				'background_color' => '#0e1119',
+				'theme_color'      => '#0e1119',
 				'categories'       => array( 'productivity', 'utilities' ),
 				// Lets the app ask Chrome "is SI Storage itself installed on this phone?".
 				'related_applications' => array( array( 'platform' => 'webapp', 'url' => self::manifest_url() ) ),
@@ -242,6 +242,7 @@ class QRSI_App {
 			QRSI_URL . 'assets/app/icons/icon-192.png',
 			QRSI_URL . 'assets/app/icons/apple-touch-icon.png',
 			QRSI_URL . 'assets/app/fonts/archivo-latin-wdth-normal.woff2',
+			QRSI_URL . 'assets/app/fonts/inter.woff2',
 		);
 	}
 }

@@ -25,7 +25,7 @@ Requirements: WordPress with pretty permalinks (anything but "Plain") and an HTT
 | `qr-storage-inventory.php` | Plugin bootstrap and version |
 | `includes/` | PHP classes: boxes, items, places, collections, REST API, admin screens, search, phone app, help |
 | `templates/` | Public label pages, printable labels and reports, the app shell, the help guide |
-| `assets/app/` | The phone app (JavaScript, CSS, service worker, icons, bundled Archivo font) |
+| `assets/app/` | The phone app (JavaScript, CSS, service worker, icons, bundled Archivo, Inter and JetBrains Mono fonts) |
 | `assets/js/`, `assets/css/` | WordPress screen scripts and styles |
 | `assets/vendor/` | QR code generator, QR reader, barcode reader and Workbox (offline) libraries |
 | `lib/` | php-qrcode, for QR codes made on the server (printed labels and reports) |

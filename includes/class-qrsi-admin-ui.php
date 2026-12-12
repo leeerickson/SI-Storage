@@ -127,7 +127,7 @@ class QRSI_Admin_UI {
 		<div class="qrsi-brandbar">
 			<div class="qrsi-brandbar-inner">
 				<a class="qrsi-brand" href="<?php echo esc_url( self::url() ); ?>">
-					<span class="qrsi-brand-mark"><?php echo QRSI_Container::logo_svg(); // phpcs:ignore WordPress.Security.EscapeOutput -- static SVG. ?></span>
+					<span class="qrsi-brand-mark"><?php echo QRSI_Container::tile_svg(); // phpcs:ignore WordPress.Security.EscapeOutput -- static SVG. ?></span>
 					<span class="qrsi-brand-name">SI Storage</span>
 				</a>
 				<nav class="qrsi-nav" aria-label="<?php esc_attr_e( 'SI Storage sections', 'qr-storage-inventory' ); ?>">

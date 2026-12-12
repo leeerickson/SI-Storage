@@ -15,7 +15,7 @@ $in_admin = false;
 	<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 	<meta name="robots" content="noindex, nofollow">
 	<meta name="color-scheme" content="light dark">
-	<meta name="theme-color" content="#0b1220">
+	<meta name="theme-color" content="#0e1119">
 	<title><?php esc_html_e( 'SI Storage Help', 'qr-storage-inventory' ); ?></title>
 	<link rel="icon" type="image/png" sizes="192x192" href="<?php echo esc_url( QRSI_URL . 'assets/app/icons/icon-192.png' ); ?>">
 	<link rel="stylesheet" href="<?php echo esc_url( QRSI_URL . 'assets/css/help.css?ver=' . QRSI_VERSION ); ?>">
@@ -29,7 +29,7 @@ $in_admin = false;
 					<?php esc_html_e( 'Back to the app', 'qr-storage-inventory' ); ?>
 				</a>
 			<?php endif; ?>
-			<span class="hp-brand"><span class="hp-mark"><?php echo QRSI_Container::logo_svg(); // phpcs:ignore WordPress.Security.EscapeOutput -- static SVG. ?></span>SI Storage Help</span>
+			<span class="hp-brand"><span class="hp-mark"><?php echo QRSI_Container::tile_svg(); // phpcs:ignore WordPress.Security.EscapeOutput -- static SVG. ?></span>SI Storage Help</span>
 		</div>
 	</header>
 	<?php include QRSI_DIR . 'templates/help-content.php'; ?>

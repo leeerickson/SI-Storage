@@ -1,9 +1,12 @@
 /* SI Storage — phone app
  *
  * Design notes
- * - One family, Archivo (bundled, works offline). Body at normal width; titles a little
- *   condensed; numbers (box numbers, counts) heavy and condensed, like a number marked on a box.
- * - Teal is for actions. Label yellow is used for one thing only: box numbers, shown as stickers.
+ * - The Recital Show Player look, shared by all the studio tools: a dark booth background, flat panels with
+ *   hairlines, an indigo accent and the spike-tape colours. Dark by default; Light and Automatic are in Appearance.
+ * - Inter for text, Archivo (wide and heavy) for titles, Archivo condensed for numbers marked on a box,
+ *   JetBrains Mono for codes. All bundled, so it works offline.
+ * - Indigo is for actions. Label yellow (the Show Player's first tape colour) is used for one thing only:
+ *   box numbers, shown as stickers.
  * - Quiet, native-feeling surfaces: grouped lists, hairlines instead of shadows, translucent bars.
  */
 
@@ -20,28 +23,39 @@
 	unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
 }
 
+@font-face {
+	font-family: "Inter";
+	src: url(fonts/inter.woff2) format("woff2");
+	font-weight: 100 900; font-style: normal; font-display: swap;
+}
+@font-face {
+	font-family: "JetBrains Mono";
+	src: url(fonts/jetbrains-mono.woff2) format("woff2");
+	font-weight: 100 800; font-style: normal; font-display: swap;
+}
+
 :root {
-	--bg: #f1f4f3;
+	--bg: #edf0f5;
 	--surface: #ffffff;
-	--surface-2: #e8edeb;
-	--ink: #13201f;
-	--ink-2: #33433f;
-	--muted: #5f6e69;
-	--line: #dbe2df;
-	--line-strong: #c2ccc8;
-	--brand: #0f6e66;
-	--brand-hover: #0b5a53;
+	--surface-2: #e2e7ef;
+	--ink: #141a2e;
+	--ink-2: #2e3650;
+	--muted: #59627a;
+	--line: #cbd3df;
+	--line-strong: #b3bdcc;
+	--brand: #4338ca;
+	--brand-hover: #3730a3;
 	--brand-ink: #ffffff;
-	--brand-soft: #dcefec;
-	--label: #f6c445;
-	--label-ink: #1d1a0e;
+	--brand-soft: #e4e2fb;
+	--label: #f2c200;
+	--label-ink: #1a1500;
 	--danger: #b42318;
-	--danger-soft: #fbe9e7;
+	--danger-soft: #fdecea;
 	--warn-soft: #fdf1d6;
 	--warn-ink: #75480a;
-	--chrome: #13201f;
+	--chrome: #0e1119;
 	--chrome-ink: #ffffff;
-	--toast: #13201f;
+	--toast: #141a2e;
 	--shadow-1: 0 1px 2px rgba(19, 32, 31, .05);
 	--shadow-2: 0 18px 48px rgba(19, 32, 31, .18), 0 2px 8px rgba(19, 32, 31, .06);
 	--radius: 16px;
@@ -49,57 +63,59 @@
 	--tab-h: 64px;
 	--top: env(safe-area-inset-top, 0px);
 	--bottom: env(safe-area-inset-bottom, 0px);
-	--font: "Archivo", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+	--font: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+	--font-display: "Archivo", "Arial Narrow", -apple-system, sans-serif;
+	--font-mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
 	--ease: cubic-bezier(.2, .8, .2, 1);
 }
 
 @media (prefers-color-scheme: dark) {
 	html:not([data-mode="light"]) {
-		--bg: #0a1110;
-		--surface: #121b1a;
-		--surface-2: #1a2523;
-		--ink: #e9efed;
-		--ink-2: #c2cdc9;
-		--muted: #8b9994;
-		--line: #212e2b;
-		--line-strong: #2f3f3b;
-		--brand: #3fb8a9;
-		--brand-hover: #5ccabb;
-		--brand-ink: #03201c;
-		--brand-soft: #12302c;
-		--label: #e8b931;
-		--label-ink: #1d1a0e;
-		--danger: #ff7b6e;
-		--danger-soft: #3a1714;
-		--warn-soft: #36290d;
-		--warn-ink: #f2c873;
-		--chrome: #050909;
-		--toast: #26322f;
+		--bg: #0e1119;
+		--surface: #161a25;
+		--surface-2: #202636;
+		--ink: #e9ecf5;
+		--ink-2: #c5cbdb;
+		--muted: #97a0b8;
+		--line: #2b3246;
+		--line-strong: #3a4258;
+		--brand: #8f89ff;
+		--brand-hover: #a9a4ff;
+		--brand-ink: #0d0f1e;
+		--brand-soft: #24234a;
+		--label: #f2c200;
+		--label-ink: #1a1500;
+		--danger: #ff8a7a;
+		--danger-soft: #3a1d1d;
+		--warn-soft: #3a2c10;
+		--warn-ink: #f5b83d;
+		--chrome: #080b12;
+		--toast: #202636;
 		--shadow-1: none;
 		--shadow-2: 0 18px 48px rgba(0, 0, 0, .55);
 	}
 }
 html[data-mode="dark"] {
-	--bg: #0a1110;
-	--surface: #121b1a;
-	--surface-2: #1a2523;
-	--ink: #e9efed;
-	--ink-2: #c2cdc9;
-	--muted: #8b9994;
-	--line: #212e2b;
-	--line-strong: #2f3f3b;
-	--brand: #3fb8a9;
-	--brand-hover: #5ccabb;
-	--brand-ink: #03201c;
-	--brand-soft: #12302c;
-	--label: #e8b931;
-	--label-ink: #1d1a0e;
-	--danger: #ff7b6e;
-	--danger-soft: #3a1714;
-	--warn-soft: #36290d;
-	--warn-ink: #f2c873;
-	--chrome: #050909;
-	--toast: #26322f;
+	--bg: #0e1119;
+	--surface: #161a25;
+	--surface-2: #202636;
+	--ink: #e9ecf5;
+	--ink-2: #c5cbdb;
+	--muted: #97a0b8;
+	--line: #2b3246;
+	--line-strong: #3a4258;
+	--brand: #8f89ff;
+	--brand-hover: #a9a4ff;
+	--brand-ink: #0d0f1e;
+	--brand-soft: #24234a;
+	--label: #f2c200;
+	--label-ink: #1a1500;
+	--danger: #ff8a7a;
+	--danger-soft: #3a1d1d;
+	--warn-soft: #3a2c10;
+	--warn-ink: #f5b83d;
+	--chrome: #080b12;
+	--toast: #202636;
 	--shadow-1: none;
 	--shadow-2: 0 18px 48px rgba(0, 0, 0, .55);
 }
@@ -755,3 +771,26 @@ html.compact.boxes-grid .box-list .thumb, html.compact.boxes-grid .box-list .thu
 .ap-reset { margin-top: 20px; }
 .ap-note { color: var(--muted); font-size: 13.5px; margin: 12px 0 0; text-align: center; }
 .seg label span svg { width: 16px; height: 16px; vertical-align: -3px; margin-right: 4px; }
+
+/* ---------------------------------------------------------------------------
+ * Recital Show Player type: titles in wide heavy Archivo, numbers in condensed Archivo, codes in mono
+ * ------------------------------------------------------------------------ */
+.masthead h1, .page-head h1, .hero h1, .section-head h2, .sheet-head h2, .empty h3, .topbar-title,
+.stat b, .kpi b, .box-num, .num-tag, .label-tag, .count-pill, .stepper .qty, .num-pre, .claim b, .sp-n, .mini-tag { font-family: var(--font-display); }
+.masthead h1, .page-head h1 { font-weight: 850; font-stretch: 112%; letter-spacing: -.01em; }
+.hero h1 { font-weight: 850; font-stretch: 110%; }
+.section-head h2 { font-size: 13px; font-weight: 750; font-stretch: 112%; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.section-head h2 .meta { text-transform: none; letter-spacing: 0; }
+.sheet-head h2, .empty h3 { font-stretch: 108%; font-weight: 800; }
+.topbar-title { font-stretch: 110%; font-weight: 800; }
+.qr-code-text { font-family: var(--font-mono); font-stretch: 100%; }
+
+/* The brand mark is the app icon: the Show Player's tile and tape strips with a QR corner. */
+.masthead .brand-mark { background: none; width: 28px; height: 28px; border-radius: 0; }
+.masthead .brand-mark svg { width: 28px; height: 28px; }
+.boot-mark { width: 64px; height: 64px; opacity: 1; }
+
+/* The old default colours stay as the "Teal" choice in Appearance. */
+html[data-theme="teal"] { --brand: #0f6e66; --brand-hover: #0b5a53; --brand-soft: #dcefec; --bg: #f1f4f3; --surface-2: #e8edeb; --line: #dbe2df; --line-strong: #c2ccc8; }
+@media (prefers-color-scheme: dark) { html[data-theme="teal"]:not([data-mode="light"]) { --brand: #3fb8a9; --brand-hover: #5ccabb; --brand-soft: #12302c; --bg: #0a1110; --surface: #121b1a; --surface-2: #1a2523; --line: #212e2b; --line-strong: #2f3f3b; --brand-ink: #03201c; } }
+html[data-theme="teal"][data-mode="dark"] { --brand: #3fb8a9; --brand-hover: #5ccabb; --brand-soft: #12302c; --bg: #0a1110; --surface: #121b1a; --surface-2: #1a2523; --line: #212e2b; --line-strong: #2f3f3b; --brand-ink: #03201c; }

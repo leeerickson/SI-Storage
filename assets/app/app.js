@@ -77,8 +77,9 @@
 	function icon(name, cls) {
 		return '<svg class="i ' + (cls || '') + '" viewBox="0 0 24 24" aria-hidden="true">' + ICONS[name] + '</svg>';
 	}
+	// The app icon: Recital Show Player's tile and spike-tape strips, with a QR corner for SI Storage.
 	function logo() {
-		return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3.5 7.5 12 3l8.5 4.5v9L12 21l-8.5-4.5z"/><path d="M3.5 7.5 12 12l8.5-4.5M12 12v9"/><rect x="14.6" y="12.9" width="3.4" height="3.4" rx=".6" fill="currentColor" stroke="none"/></svg>';
+		return '<svg viewBox="0 0 512 512" aria-hidden="true"><rect x="16" y="16" width="480" height="480" rx="100" fill="#1A1F33"/><g transform="rotate(-5 256 256)"><rect x="92" y="142" width="248" height="58" rx="9" fill="#F4C200"/><rect x="158" y="232" width="262" height="58" rx="9" fill="#E8528A"/><rect x="110" y="322" width="246" height="58" rx="9" fill="#1BA8BC"/></g><rect x="352" y="98" width="80" height="80" rx="14" fill="#F2F3F8"/><rect x="368" y="114" width="48" height="48" rx="6" fill="#1A1F33"/><rect x="379" y="125" width="26" height="26" rx="4" fill="#F2F3F8"/></svg>';
 	}
 	function esc(s) {
 		return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
@@ -3369,6 +3370,7 @@
 
 	var THEMES = [
 		// id, name, light brand, light background, dark brand, dark background
+		['show', 'Show Player', '#4338ca', '#edf0f5', '#8f89ff', '#0e1119'],
 		['teal', 'Teal', '#0f6e66', '#f1f4f3', '#3fb8a9', '#0a1110'],
 		['ocean', 'Ocean', '#1d5fc4', '#f0f3f8', '#6aa5f8', '#0a0f18'],
 		['plum', 'Plum', '#7b3fa0', '#f4f1f6', '#c592e6', '#100b14'],
@@ -3376,13 +3378,17 @@
 		['ember', 'Ember', '#b4441c', '#f6f2f0', '#f28a5c', '#120c0a'],
 		['graphite', 'Graphite', '#2f3a47', '#f2f3f5', '#c9d2dd', '#0b0d10']
 	];
-	var APPEARANCE_DEFAULTS = { theme: 'teal', mode: 'system', density: 'comfortable', boxes: 'list' };
+	var APPEARANCE_DEFAULTS = { theme: 'show', mode: 'dark', density: 'comfortable', boxes: 'list' };
 
 	function appearance() {
 		var a = store('si-appearance') || {};
+		// 1.7.0 moved every studio tool to the Recital Show Player look. Saved choices that were only the old
+		// defaults (Teal, Automatic) move to the new ones once; anything else the person picked is kept.
+		if (!a.v) { if (!a.theme || a.theme === 'teal') { a.theme = 'show'; } if (!a.mode || a.mode === 'system') { a.mode = 'dark'; } a.v = 2; store('si-appearance', a); }
 		var out = {};
 		Object.keys(APPEARANCE_DEFAULTS).forEach(function (k) { out[k] = a[k] || APPEARANCE_DEFAULTS[k]; });
-		if (!THEMES.some(function (t) { return t[0] === out.theme; })) { out.theme = 'teal'; }
+		if (!THEMES.some(function (t) { return t[0] === out.theme; })) { out.theme = 'show'; }
+		out.v = 2;
 		return out;
 	}
 
@@ -3393,7 +3399,7 @@
 	function applyAppearance() {
 		var a = appearance();
 		var root = document.documentElement;
-		if (a.theme === 'teal') { delete root.dataset.theme; } else { root.dataset.theme = a.theme; }
+		if (a.theme === 'show') { delete root.dataset.theme; } else { root.dataset.theme = a.theme; }
 		if (a.mode === 'system') { delete root.dataset.mode; } else { root.dataset.mode = a.mode; }
 		root.classList.toggle('compact', a.density === 'compact');
 		root.classList.toggle('boxes-grid', a.boxes === 'grid');
@@ -3450,8 +3456,8 @@
 						applyAppearance();
 						applyScale();
 						if ($('#results')) { renderResults(); }
-						$$('[data-theme-id]', el).forEach(function (b) { b.setAttribute('aria-checked', String(b.dataset.themeId === 'teal')); });
-						[['ap-mode', 'system'], ['ap-density', 'comfortable'], ['ap-boxes', 'list'], ['ts', '1']].forEach(function (x) {
+						$$('[data-theme-id]', el).forEach(function (b) { b.setAttribute('aria-checked', String(b.dataset.themeId === 'show')); });
+						[['ap-mode', 'dark'], ['ap-density', 'comfortable'], ['ap-boxes', 'list'], ['ts', '1']].forEach(function (x) {
 							var r = $('input[name="' + x[0] + '"][value="' + x[1] + '"]', el);
 							if (r) { r.checked = true; }
 						});

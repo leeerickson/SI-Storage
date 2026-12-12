@@ -13,9 +13,10 @@ $qrsi_v = '?ver=' . QRSI_VERSION;
 	<meta charset="<?php bloginfo( 'charset' ); ?>">
 	<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 	<meta name="robots" content="noindex, nofollow">
-	<meta name="theme-color" content="#f1f4f3" media="(prefers-color-scheme: light)">
-	<meta name="theme-color" content="#0a1110" media="(prefers-color-scheme: dark)">
+	<meta name="theme-color" content="#edf0f5" media="(prefers-color-scheme: light)">
+	<meta name="theme-color" content="#0e1119" media="(prefers-color-scheme: dark)">
 	<link rel="preload" href="<?php echo esc_url( QRSI_URL . 'assets/app/fonts/archivo-latin-wdth-normal.woff2' ); ?>" as="font" type="font/woff2" crossorigin>
+	<link rel="preload" href="<?php echo esc_url( QRSI_URL . 'assets/app/fonts/inter.woff2' ); ?>" as="font" type="font/woff2" crossorigin>
 	<meta name="color-scheme" content="light dark">
 	<meta name="apple-mobile-web-app-capable" content="yes">
 	<meta name="mobile-web-app-capable" content="yes">
@@ -26,11 +27,12 @@ $qrsi_v = '?ver=' . QRSI_VERSION;
 	<link rel="icon" type="image/png" sizes="192x192" href="<?php echo esc_url( QRSI_URL . 'assets/app/icons/icon-192.png' ); ?>">
 	<link rel="apple-touch-icon" href="<?php echo esc_url( QRSI_URL . 'assets/app/icons/apple-touch-icon.png' ); ?>">
 	<link rel="stylesheet" href="<?php echo esc_url( QRSI_URL . 'assets/app/app.css' . $qrsi_v ); ?>">
+	<script>/* Light or dark before the first paint, so the start screen doesn't flash (app.js does the rest). */try{var a=JSON.parse(localStorage.getItem('si-appearance'))||{},m=a.v?a.mode:(a.mode&&a.mode!=='system'?a.mode:'dark');if(m&&m!=='system'){document.documentElement.dataset.mode=m;}if(a.v&&a.theme&&a.theme!=='show'){document.documentElement.dataset.theme=a.theme;}}catch(e){document.documentElement.dataset.mode='dark';}</script>
 </head>
 <body>
 	<div id="app" class="app" aria-live="polite">
 		<div class="boot">
-			<span class="boot-mark"><?php echo QRSI_Container::logo_svg(); // phpcs:ignore WordPress.Security.EscapeOutput -- static SVG. ?></span>
+			<span class="boot-mark"><?php echo QRSI_Container::tile_svg(); // phpcs:ignore WordPress.Security.EscapeOutput -- static SVG. ?></span>
 		</div>
 	</div>
 	<noscript><p style="padding:24px;font-family:sans-serif"><?php esc_html_e( 'SI Storage needs JavaScript turned on.', 'qr-storage-inventory' ); ?></p></noscript>

@@ -1,15 +1,15 @@
 /* SI Storage — Help & user guide (standalone page and the WordPress Help screen) */
 
 .qrsi-help {
-	--h-ink: #0b1220;
+	--h-ink: #0e1119;
 	--h-text: #2b3445;
 	--h-muted: #687385;
 	--h-line: #e3e6eb;
 	--h-surface: #ffffff;
 	--h-soft: #f6f7f9;
-	--h-brand: #0f6e66;
-	--h-brand-soft: #e3f1ef;
-	--h-tip-ink: #0c5a54;
+	--h-brand: #4338ca;
+	--h-brand-soft: #e4e2fb;
+	--h-tip-ink: #3730a3;
 	--h-warn: #fff4dc;
 	--h-warn-ink: #7a4b00;
 	--h-note: #eef3ff;
@@ -29,11 +29,11 @@
 
 /* Standalone page chrome */
 body.qrsi-help-page { margin: 0; background: var(--page-bg, #f5f6f8); }
-.hp-top { background: #0b1220; color: #fff; position: sticky; top: 0; z-index: 5; padding-top: env(safe-area-inset-top); }
+.hp-top { background: #0e1119; color: #fff; position: sticky; top: 0; z-index: 5; padding-top: env(safe-area-inset-top); }
 .hp-top-in { max-width: 1180px; margin: 0 auto; padding: 0 24px; min-height: 56px; display: flex; align-items: center; gap: 16px; }
 .hp-brand { display: flex; align-items: center; gap: 10px; font: 650 15px/1 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-.hp-mark { width: 30px; height: 30px; border-radius: 8px; background: rgba(255, 255, 255, .1); display: grid; place-items: center; }
-.hp-mark svg { width: 18px; height: 18px; }
+.hp-mark { width: 30px; height: 30px; display: grid; place-items: center; }
+.hp-mark svg { width: 30px; height: 30px; }
 .hp-back { display: inline-flex; align-items: center; gap: 4px; color: #fff; text-decoration: none; font: 600 14px/1 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; padding: 8px 12px 8px 6px; border-radius: 8px; background: rgba(255, 255, 255, .1); }
 .hp-back svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
 
@@ -118,7 +118,7 @@ mark.h-hit { background: var(--h-mark); color: inherit; border-radius: 3px; padd
 		--h-line: #232c3b;
 		--h-surface: #0e1522;
 		--h-soft: #151e2d;
-		--h-brand: #3fb8a9;
+		--h-brand: #8f89ff;
 		--h-brand-soft: #0f2a28;
 		--h-tip-ink: #9fe3d9;
 		--h-warn: #2e2410;
@@ -127,7 +127,7 @@ mark.h-hit { background: var(--h-mark); color: inherit; border-radius: 3px; padd
 		--h-note-ink: #b8c8f5;
 		--h-mark: #5a4d00;
 	}
-	body.qrsi-help-page .h-tip::before { color: #04211e; }
+	body.qrsi-help-page .h-tip::before { color: #0d0f1e; }
 }
 
 /* Phones */
