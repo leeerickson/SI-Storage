@@ -2715,15 +2715,25 @@
 				'</div>' +
 				'<div class="scan-bottom">' +
 					'<p class="scan-hint">' + (scan.forBox ? 'Point your camera at the product’s barcode' : 'Point at a box or place label — or a product barcode to find it') + '</p>' +
-					'<button class="btn" type="button" data-action="manual-code">' + icon('keyboard', 'i-sm') + ' Type the code instead</button>' +
+					'<div class="scan-actions">' +
+						'<button class="btn" type="button" data-action="manual-code">' + icon('keyboard', 'i-sm') + ' Type the code</button>' +
+						'<button class="btn" type="button" data-action="scan-photo">' + icon('image', 'i-sm') + ' Scan a photo</button>' +
+					'</div>' +
 				'</div>' +
 				'<div class="scan-error" hidden><div>' +
 					'<div class="empty-icon" style="margin:0 auto;width:64px;height:64px;border-radius:18px;background:#1c2433;display:grid;place-items:center">' + icon('camera') + '</div>' +
 					'<h3 style="margin:16px 0 0">Camera unavailable</h3><p data-error-text></p>' +
-					'<button class="btn btn-primary" type="button" data-action="manual-code">' + icon('keyboard', 'i-sm') + ' Type the code</button> ' +
+					'<button class="btn btn-primary" type="button" data-action="scan-photo">' + icon('image', 'i-sm') + ' Scan a photo</button> ' +
+					'<button class="btn" style="color:#fff" type="button" data-action="manual-code">' + icon('keyboard', 'i-sm') + ' Type the code</button> ' +
 					'<button class="btn" style="color:#fff" type="button" data-action="back" data-to="/">Close</button>' +
 				'</div></div>' +
+				'<input type="file" accept="image/*" data-scan-file hidden>' +
 			'</div>';
+		$('[data-scan-file]', $view).addEventListener('change', function (e) {
+			var file = e.target.files && e.target.files[0];
+			e.target.value = ''; // The same photo can be picked again.
+			if (file) { scanPhoto(file); }
+		});
 		startScanner();
 	}
 
@@ -2828,6 +2838,124 @@
 		} catch (e) {
 			return '';
 		}
+	}
+
+	/* ---------------------------------------------------------------------
+	 * Scan a photo: for when the camera is blocked, the label is somewhere the phone can't be held
+	 * steady (top shelf, back of a cupboard), or someone sent a picture of a label.
+	 * ------------------------------------------------------------------ */
+
+	function ensureZxing() {
+		if (window.ZXing) { return Promise.resolve(window.ZXing); }
+		return new Promise(function (resolve) {
+			loadZxing();
+			var sc = document.getElementById('si-zxing');
+			if (!sc) { resolve(window.ZXing || null); return; }
+			sc.addEventListener('load', function () { resolve(window.ZXing || null); });
+			sc.addEventListener('error', function () { resolve(null); });
+		});
+	}
+
+	function loadPhoto(file) {
+		if (window.createImageBitmap) {
+			return createImageBitmap(file, { imageOrientation: 'from-image' }).catch(function () { return createImageBitmap(file); });
+		}
+		return new Promise(function (resolve, reject) {
+			var img = new Image();
+			var url = URL.createObjectURL(file);
+			img.onload = function () { URL.revokeObjectURL(url); resolve(img); };
+			img.onerror = function () { URL.revokeObjectURL(url); reject(new Error('unreadable')); };
+			img.src = url;
+		});
+	}
+
+	/** Find a QR code or product barcode in a photo. Resolves with its text, or '' if none. */
+	function decodePhoto(file) {
+		return loadPhoto(file).then(function (img) {
+			var w = img.width || img.naturalWidth;
+			var h = img.height || img.naturalHeight;
+			// Phone photos are large; readers do best at a few moderate sizes, so try several.
+			var sizes = [1400, 900, 600].filter(function (px, i) { return i === 0 || px < Math.max(w, h); });
+			var cv = document.createElement('canvas');
+			var cx = cv.getContext('2d', { willReadFrequently: true });
+			var draw = function (px) {
+				var k = Math.min(1, px / Math.max(w, h));
+				cv.width = Math.round(w * k);
+				cv.height = Math.round(h * k);
+				cx.drawImage(img, 0, 0, cv.width, cv.height);
+			};
+			var viaDetector = function () {
+				if (!('BarcodeDetector' in window)) { return Promise.resolve(''); }
+				var det;
+				try { det = new window.BarcodeDetector({ formats: ['qr_code', 'ean_13', 'ean_8', 'upc_a', 'upc_e'] }); } catch (e) {
+					try { det = new window.BarcodeDetector({ formats: ['qr_code'] }); } catch (e2) { return Promise.resolve(''); }
+				}
+				return det.detect(img).then(function (codes) { return codes && codes.length ? codes[0].rawValue : ''; }).catch(function () { return ''; });
+			};
+			var viaJs = function () {
+				if (!window.jsQR) { return ''; }
+				for (var i = 0; i < sizes.length; i++) {
+					draw(sizes[i]);
+					var found = window.jsQR(cx.getImageData(0, 0, cv.width, cv.height).data, cv.width, cv.height, { inversionAttempts: 'attemptBoth' });
+					if (found && found.data) { return found.data; }
+				}
+				return '';
+			};
+			var viaZxing = function () {
+				return ensureZxing().then(function (Z) {
+					if (!Z) { return ''; }
+					var hints = new Map();
+					hints.set(Z.DecodeHintType.POSSIBLE_FORMATS, [Z.BarcodeFormat.QR_CODE, Z.BarcodeFormat.EAN_13, Z.BarcodeFormat.EAN_8, Z.BarcodeFormat.UPC_A, Z.BarcodeFormat.UPC_E]);
+					hints.set(Z.DecodeHintType.TRY_HARDER, true);
+					var reader = new Z.MultiFormatReader();
+					reader.setHints(hints);
+					for (var i = 0; i < sizes.length; i++) {
+						draw(sizes[i]);
+						try {
+							return reader.decode(new Z.BinaryBitmap(new Z.HybridBinarizer(new Z.HTMLCanvasElementLuminanceSource(cv)))).getText();
+						} catch (e) { /* Nothing at this size; try the next. */ }
+					}
+					return '';
+				});
+			};
+			return viaDetector().then(function (text) {
+				return text || viaJs() || viaZxing();
+			}).then(function (text) {
+				if (img.close) { img.close(); }
+				return text;
+			});
+		});
+	}
+
+	function scanPhoto(file) {
+		var forBox = scan.forBox;
+		var hint = $('.scan-hint', $view);
+		var was = hint ? hint.textContent : '';
+		if (hint) { hint.textContent = 'Reading the photo…'; }
+		scan.busy = true; // Pause the live camera while the photo is read.
+		decodePhoto(file).then(function (text) {
+			scan.busy = false;
+			if (hint) { hint.textContent = was; }
+			if (!text) {
+				toast('No QR code or barcode found in that photo. Try one taken closer, with the whole label in view.', { error: true });
+				return;
+			}
+			if (isProductBarcode(text)) {
+				stopScanner();
+				if (forBox) { go('/c/' + forBox, true); } else { go('/', true); }
+				setTimeout(function () { onProductBarcode(text.trim(), forBox); }, 200);
+				return;
+			}
+			if (forBox) {
+				toast('That photo has a label code, not a product barcode.', { error: true });
+				return;
+			}
+			openByCode(text, false);
+		}).catch(function () {
+			scan.busy = false;
+			if (hint) { hint.textContent = was; }
+			toast('That photo couldn’t be opened.', { error: true });
+		});
 	}
 
 	function stopScanner() {
@@ -3096,6 +3224,7 @@
 					if (placeById(pid)) { openPlaceQr(placeById(pid)); }
 					break;
 				case 'manual-code': openManualCode(); break;
+				case 'scan-photo': var sf = $('[data-scan-file]', $view); if (sf) { sf.click(); } break;
 				case 'scan-item': if (c) { go('/scan?for=' + c.id); } break;
 				case 'select-toggle':
 					S.selecting = !S.selecting;

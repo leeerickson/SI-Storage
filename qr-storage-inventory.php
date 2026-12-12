@@ -30,6 +30,7 @@ require_once QRSI_DIR . 'includes/class-qrsi-insights.php';
 require_once QRSI_DIR . 'includes/class-qrsi-access.php';
 require_once QRSI_DIR . 'includes/class-qrsi-blank.php';
 require_once QRSI_DIR . 'includes/class-qrsi-barcode.php';
+require_once QRSI_DIR . 'includes/class-qrsi-qr.php';
 require_once QRSI_DIR . 'includes/class-qrsi-search.php';
 require_once QRSI_DIR . 'includes/class-qrsi-admin.php';
 require_once QRSI_DIR . 'includes/class-qrsi-admin-ui.php';

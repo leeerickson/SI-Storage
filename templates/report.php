@@ -62,7 +62,7 @@ $qrsi_count = count( $containers );
 		.thumb img { display: block; width: 36px; height: 36px; object-fit: cover; border-radius: 3px; }
 		.item-notes { color: #50575e; }
 		.item-notes .out { display: inline-block; white-space: nowrap; margin-left: 4px; padding: 0 6px; border-radius: 3px; background: #fff4dc; color: #7a4b00; font-size: 11px; font-weight: 600; }
-		.item-notes .tags { display: block; font-size: 11px; color: #0f6e66; }
+		.item-notes .tags { display: block; font-size: 11px; color: #4338ca; }
 		.container .serial-col { width: 110px; font-size: 12px; color: #50575e; }
 		.container .value-col { width: 80px; }
 		tfoot td { border-bottom: 0; border-top: 1px solid #8c8f94; }
@@ -166,7 +166,8 @@ $qrsi_count = count( $containers );
 						<?php endif; ?>
 					</div>
 					<?php if ( $options['qr'] && $qrsi_c['url'] ) : ?>
-						<div class="qr qrsi-qr" data-qrsi-qr="<?php echo esc_attr( $qrsi_c['url'] ); ?>"></div>
+						<?php $qrsi_qr = QRSI_QR::placeholder( $qrsi_c['url'] ); ?>
+						<div class="qr qrsi-qr" <?php echo $qrsi_qr['attrs']; // phpcs:ignore WordPress.Security.EscapeOutput -- escaped in QRSI_QR. ?>><?php echo $qrsi_qr['html']; // phpcs:ignore WordPress.Security.EscapeOutput -- SVG made by php-qrcode. ?></div>
 					<?php endif; ?>
 				</div>
 

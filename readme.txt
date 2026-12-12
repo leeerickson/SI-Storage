@@ -80,6 +80,12 @@ Upload the qr-storage-inventory folder to /wp-content/plugins/ (or upload the zi
 * The old teal colours are still in the app under Appearance > Teal, and Light and Automatic are still there.
 * The container pages, help and admin screens use the same colours and icon.
 
+= 1.6.0 =
+* New: Scan a photo. The phone app's scanner can now read a QR label or product barcode from a photo, for labels the camera can't reach, when camera access is blocked, or when someone sends you a picture of a label.
+* Improved: printed labels and the contents report now get their QR codes from the server (php-qrcode), so they print the same with or without JavaScript and big label sheets open faster. If the server can't make them, the page draws them as before.
+* Improved: the phone app's offline support now uses Workbox. On a weak signal the app opens its saved copy after 5 seconds instead of waiting on a blank screen, opening the app online starts faster, the Help guide works offline, and saved photos are capped (800 by default) so they can't fill the phone.
+* Fixed: opening the Help guide from the app could make the offline copy of the app show the Help page instead.
+
 = 1.5.3 =
 * New: Appearance settings in the phone app (Account → Appearance). Choose a color theme (Teal, Ocean, Plum, Forest, Ember or Graphite), Automatic, Light or Dark, Comfortable or Compact spacing, and boxes as a List or a Grid of cards. Text size moved here too. Choices are saved on each device.
 
@@ -171,4 +177,6 @@ Upload the qr-storage-inventory folder to /wp-content/plugins/ (or upload the zi
 QR encoding by qrcode-generator, Copyright (c) 2009 Kazuhiko Arase, MIT license.
 QR scanning by jsQR, Copyright Cosmo Wolfe, Apache License 2.0 (see assets/vendor/jsQR-LICENSE.txt).
 Product barcode scanning by ZXing for JS (@zxing/library), MIT license (see assets/vendor/zxing-LICENSE.txt).
+Server-side QR codes by php-qrcode 5.0.5, Copyright (c) Smiley, MIT license, with php-settings-container 2.1.6, MIT license (see lib/).
+Offline support by Workbox 7.4.1, Copyright Google LLC, MIT license (see assets/vendor/workbox/LICENSE.txt).
 Product names from Open Food Facts (openfoodfacts.org, ODbL) and UPCitemdb.

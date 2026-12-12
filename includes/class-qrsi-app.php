@@ -13,6 +13,9 @@ class QRSI_App {
 	const SLUG      = 'storage-app';
 	const APP_ID    = 'si-storage-2';
 
+	/** Bundled Workbox version (assets/vendor/workbox/). */
+	const WORKBOX_VERSION = '7.4.1';
+
 	public static function init() {
 		add_action( 'init', array( __CLASS__, 'add_rewrite_rules' ) );
 		add_filter( 'query_vars', array( __CLASS__, 'query_vars' ) );
@@ -209,11 +212,20 @@ class QRSI_App {
 		foreach ( self::asset_urls() as $url ) {
 			$assets[] = $url;
 		}
+		$workbox = array();
+		foreach ( array( 'core', 'routing', 'strategies', 'expiration', 'cacheable-response', 'navigation-preload' ) as $module ) {
+			$workbox[] = QRSI_URL . 'assets/vendor/workbox/workbox-' . $module . '.prod.js?ver=' . self::WORKBOX_VERSION;
+		}
 		$config = array(
-			'cache'  => 'si-storage-' . QRSI_VERSION,
-			'shell'  => self::url(),
-			'assets' => $assets,
-			'prefix' => QRSI_URL . 'assets/',
+			'cache'    => 'si-storage-' . QRSI_VERSION,
+			'shell'    => self::url(),
+			'assets'   => $assets,
+			'prefix'   => QRSI_URL . 'assets/',
+			'workbox'  => $workbox,
+			// Seconds to wait for the app page before opening the stored copy.
+			'timeout'  => (int) apply_filters( 'qrsi_app_network_timeout', 5 ),
+			// Photos kept on the phone for offline use; the oldest are dropped past this.
+			'mediaMax' => (int) apply_filters( 'qrsi_app_media_cache_max', 800 ),
 		);
 		echo 'self.SI_CONFIG = ' . wp_json_encode( $config, JSON_UNESCAPED_SLASHES ) . ";\n";
 		readfile( QRSI_DIR . 'assets/app/sw.js' ); // phpcs:ignore WordPress.WP.AlternativeFunctions

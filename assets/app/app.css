@@ -387,6 +387,7 @@ mark { background: color-mix(in srgb, var(--label) 55%, transparent); color: inh
 .scanner .scan-bottom { position: absolute; left: 0; right: 0; bottom: 0; padding: 0 20px calc(var(--bottom) + 28px); text-align: center; }
 .scanner .scan-hint { font-size: 16px; font-weight: 600; text-shadow: 0 1px 6px rgba(0, 0, 0, .7); margin: 0 auto 16px; max-width: 320px; }
 .scanner .scan-bottom .btn { background: rgba(255, 255, 255, .16); color: #fff; border-radius: 999px; -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
+.scanner .scan-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
 .scanner .scan-error { position: absolute; inset: 0; display: grid; place-items: center; padding: 32px; text-align: center; background: #0a1110; }
 .scanner .scan-error p { color: #c2cdc9; max-width: 320px; margin: 8px auto 20px; }
 
