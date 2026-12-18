@@ -3,7 +3,7 @@ Tags: qr code, inventory, storage, moving, organization
 Requires at least: 5.8
 Tested up to: 6.8
 Requires PHP: 7.4
-Stable tag: 1.7.0
+Stable tag: 1.7.1
 License: GPLv2 or later
 
 Label your storage containers with QR codes, scan them to see what's inside, and manage everything from an installable phone app.
@@ -74,6 +74,9 @@ Features
 Upload the qr-storage-inventory folder to /wp-content/plugins/ (or upload the zip under Plugins → Add New → Upload Plugin) and activate it.
 
 == Changelog ==
+
+= 1.7.1 =
+* New app icon in the studio tools family: SI Storage now leads with an orange strip and has an orange glow behind its QR corner, so it is easy to tell apart from the other studio apps.
 
 = 1.7.0 =
 * New look shared with the other studio tools (Recital Show Player): dark by default, indigo for actions, Inter text with wide Archivo titles, and a new app icon (the Show Player's tile and spike-tape strips with a QR corner).
