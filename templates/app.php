@@ -27,7 +27,8 @@ $qrsi_v = '?ver=' . QRSI_VERSION;
 	<link rel="icon" type="image/png" sizes="192x192" href="<?php echo esc_url( QRSI_URL . 'assets/app/icons/icon-192.png' ); ?>">
 	<link rel="apple-touch-icon" href="<?php echo esc_url( QRSI_URL . 'assets/app/icons/apple-touch-icon.png' ); ?>">
 	<link rel="stylesheet" href="<?php echo esc_url( QRSI_URL . 'assets/app/app.css' . $qrsi_v ); ?>">
-	<script>/* Light or dark before the first paint, so the start screen doesn't flash (app.js does the rest). */try{var a=JSON.parse(localStorage.getItem('si-appearance'))||{},m=a.v?a.mode:(a.mode&&a.mode!=='system'?a.mode:'dark');if(m&&m!=='system'){document.documentElement.dataset.mode=m;}if(a.v&&a.theme&&a.theme!=='show'){document.documentElement.dataset.theme=a.theme;}}catch(e){document.documentElement.dataset.mode='dark';}</script>
+	<link rel="stylesheet" href="<?php echo esc_url( QRSI_URL . 'assets/app/si-studio.css' . $qrsi_v ); ?>">
+	<script>/* Light or dark before the first paint, so the start screen doesn't flash (app.js does the rest). */try{var a=JSON.parse(localStorage.getItem('si-appearance'))||{},m=a.v?a.mode:(a.mode&&a.mode!=='system'?a.mode:'dark');if(m&&m!=='system'){document.documentElement.dataset.mode=m;}if(a.v&&a.theme&&a.theme!=='show'){document.documentElement.dataset.theme=a.theme;}else{document.documentElement.classList.add('si-studio');}}catch(e){document.documentElement.dataset.mode='dark';}</script>
 </head>
 <body>
 	<div id="app" class="app" aria-live="polite">
@@ -40,6 +41,7 @@ $qrsi_v = '?ver=' . QRSI_VERSION;
 	<script src="<?php echo esc_url( QRSI_URL . 'assets/vendor/qrcode.js' . $qrsi_v ); ?>"></script>
 	<script src="<?php echo esc_url( QRSI_URL . 'assets/js/qr-render.js' . $qrsi_v ); ?>"></script>
 	<script src="<?php echo esc_url( QRSI_URL . 'assets/vendor/jsQR.js' . $qrsi_v ); ?>" defer></script>
+	<script src="<?php echo esc_url( QRSI_URL . 'assets/app/si-motion.js' . $qrsi_v ); ?>" defer></script>
 	<script src="<?php echo esc_url( QRSI_URL . 'assets/app/app.js' . $qrsi_v ); ?>" defer></script>
 </body>
 </html>

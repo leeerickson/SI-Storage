@@ -79,7 +79,7 @@
 	}
 	// The app icon: Recital Show Player's tile and spike-tape strips, with a QR corner for SI Storage.
 	function logo() {
-		return '<svg viewBox="0 0 512 512" aria-hidden="true"><rect x="16" y="16" width="480" height="480" rx="100" fill="#1A1F33"/><g transform="rotate(-5 256 256)"><rect x="92" y="142" width="248" height="58" rx="9" fill="#F4C200"/><rect x="158" y="232" width="262" height="58" rx="9" fill="#E8528A"/><rect x="110" y="322" width="246" height="58" rx="9" fill="#1BA8BC"/></g><rect x="352" y="98" width="80" height="80" rx="14" fill="#F2F3F8"/><rect x="368" y="114" width="48" height="48" rx="6" fill="#1A1F33"/><rect x="379" y="125" width="26" height="26" rx="4" fill="#F2F3F8"/></svg>';
+		return '<svg viewBox="0 0 512 512" aria-hidden="true"><rect x="16" y="16" width="480" height="480" rx="100" fill="#1A1F33"/><radialGradient id="glow-storage"><stop offset="0" stop-color="#F07B24" stop-opacity=".55"/><stop offset="1" stop-color="#F07B24" stop-opacity="0"/></radialGradient><circle cx="392" cy="138" r="92" fill="url(#glow-storage)"/><g transform="rotate(-5 256 256)"><rect x="92" y="142" width="248" height="58" rx="9" fill="#F07B24"/><rect x="158" y="232" width="262" height="58" rx="9" fill="#F4C200"/><rect x="110" y="322" width="246" height="58" rx="9" fill="#1BA8BC"/></g><rect x="352" y="98" width="80" height="80" rx="14" fill="#F2F3F8"/><rect x="368" y="114" width="48" height="48" rx="6" fill="#1A1F33"/><rect x="379" y="125" width="26" height="26" rx="4" fill="#F2F3F8"/></svg>';
 	}
 	function esc(s) {
 		return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
@@ -3400,6 +3400,7 @@
 		var a = appearance();
 		var root = document.documentElement;
 		if (a.theme === 'show') { delete root.dataset.theme; } else { root.dataset.theme = a.theme; }
+		root.classList.toggle('si-studio', a.theme === 'show'); // the studio tools' shared look and motion (si-studio.css)
 		if (a.mode === 'system') { delete root.dataset.mode; } else { root.dataset.mode = a.mode; }
 		root.classList.toggle('compact', a.density === 'compact');
 		root.classList.toggle('boxes-grid', a.boxes === 'grid');

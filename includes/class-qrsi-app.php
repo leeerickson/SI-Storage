@@ -235,6 +235,8 @@ class QRSI_App {
 		$v = '?ver=' . QRSI_VERSION;
 		return array(
 			QRSI_URL . 'assets/app/app.css' . $v,
+			QRSI_URL . 'assets/app/si-studio.css' . $v,
+			QRSI_URL . 'assets/app/si-motion.js' . $v,
 			QRSI_URL . 'assets/app/app.js' . $v,
 			QRSI_URL . 'assets/vendor/qrcode.js' . $v,
 			QRSI_URL . 'assets/vendor/jsQR.js' . $v,
