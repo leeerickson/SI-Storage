@@ -794,3 +794,16 @@ html.compact.boxes-grid .box-list .thumb, html.compact.boxes-grid .box-list .thu
 html[data-theme="teal"] { --brand: #0f6e66; --brand-hover: #0b5a53; --brand-soft: #dcefec; --bg: #f1f4f3; --surface-2: #e8edeb; --line: #dbe2df; --line-strong: #c2ccc8; }
 @media (prefers-color-scheme: dark) { html[data-theme="teal"]:not([data-mode="light"]) { --brand: #3fb8a9; --brand-hover: #5ccabb; --brand-soft: #12302c; --bg: #0a1110; --surface: #121b1a; --surface-2: #1a2523; --line: #212e2b; --line-strong: #2f3f3b; --brand-ink: #03201c; } }
 html[data-theme="teal"][data-mode="dark"] { --brand: #3fb8a9; --brand-hover: #5ccabb; --brand-soft: #12302c; --bg: #0a1110; --surface: #121b1a; --surface-2: #1a2523; --line: #212e2b; --line-strong: #2f3f3b; --brand-ink: #03201c; }
+
+/* ---- The studio tools' shared look and motion (si-studio.css), in the standard look only. SI Storage's own colour is orange.
+   SI Storage names its colours and buttons its own way, so they are matched to the kit here. ---- */
+.si-studio { --accent: var(--brand); --accent-ink: var(--brand-ink); --app: #F07B24;
+	--tape-1: #F2C200; --tape-2: #E8508A; --tape-3: #19A7BC; --tape-4: #45A852; --tape-5: #F07B24; --tape-6: #9A6BF7; }
+.si-studio .btn { transition: transform .12s ease, box-shadow .2s ease, background .2s ease, border-color .2s ease; }
+.si-studio .btn:not(:disabled):active { transform: translateY(1px) scale(.97); }
+.si-studio .btn-primary { background: linear-gradient(135deg, color-mix(in srgb, var(--brand) 78%, #fff), var(--brand) 55%, color-mix(in srgb, var(--brand) 85%, #000));
+	box-shadow: 0 4px 16px color-mix(in srgb, var(--brand) 35%, transparent); }
+@media (hover: hover) { .si-studio .btn:not(:disabled):hover { transform: translateY(-1px); box-shadow: 0 4px 14px rgba(0, 0, 0, .28); } }
+.si-studio .tab[aria-current="page"] svg.i { background: color-mix(in srgb, var(--app) 18%, transparent); color: var(--app); box-shadow: 0 0 12px color-mix(in srgb, var(--app) 30%, transparent); }
+.si-studio .toast { animation: si-up .28s var(--si-ease); }
+.si-studio .sheet.open { box-shadow: 0 -10px 40px rgba(0, 0, 0, .45), 0 0 0 1px color-mix(in srgb, var(--app) 18%, transparent); }

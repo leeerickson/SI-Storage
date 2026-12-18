@@ -77,6 +77,7 @@ Upload the qr-storage-inventory folder to /wp-content/plugins/ (or upload the zi
 
 = 1.7.1 =
 * New app icon in the studio tools family: SI Storage now leads with an orange strip and has an orange glow behind its QR corner, so it is easy to tell apart from the other studio apps.
+* The phone app takes the studio tools' shared motion in the standard look: buttons lift and press in, the main buttons glow, the current tab lights up in orange, and messages rise in. It all stops when the phone asks for less motion. The Teal theme is unchanged.
 
 = 1.7.0 =
 * New look shared with the other studio tools (Recital Show Player): dark by default, indigo for actions, Inter text with wide Archivo titles, and a new app icon (the Show Player's tile and spike-tape strips with a QR corner).

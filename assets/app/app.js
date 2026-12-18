@@ -3400,6 +3400,7 @@
 		var a = appearance();
 		var root = document.documentElement;
 		if (a.theme === 'show') { delete root.dataset.theme; } else { root.dataset.theme = a.theme; }
+		root.classList.toggle('si-studio', a.theme === 'show'); // the studio tools' shared look and motion (si-studio.css)
 		if (a.mode === 'system') { delete root.dataset.mode; } else { root.dataset.mode = a.mode; }
 		root.classList.toggle('compact', a.density === 'compact');
 		root.classList.toggle('boxes-grid', a.boxes === 'grid');
