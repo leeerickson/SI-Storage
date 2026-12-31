@@ -3,8 +3,8 @@ Tags: qr code, inventory, storage, moving, organization
 Requires at least: 5.8
 Tested up to: 6.8
 Requires PHP: 7.4
-Stable tag: 1.7.1
-License: GPLv2 or later
+Stable tag: 1.7.2
+License: GPLv3 or later
 
 Label your storage containers with QR codes, scan them to see what's inside, and manage everything from an installable phone app.
 
@@ -63,7 +63,7 @@ Features
 * "Replace QR code" invalidates a lost or leaked label.
 * Privacy setting: anyone with the label, logged-in users only, or editors only. Pages are noindexed.
 * [qr_storage_search] shortcode: a search box that tells you which container holds an item.
-* QR codes are generated in your browser — no external services.
+* QR codes are generated on your own site — no external services.
 * Mobile-friendly scan page with dark mode and an item filter for big containers.
 * CSV import and export (SI Storage → Import / Export). One row per item; works with Excel, Numbers and Google Sheets. Imports show a preview before anything changes, and can merge into or replace existing contents. Exported files include each container's code, so you can re-import edits or move to a new site without reprinting labels.
 * Printable contents report (SI Storage → Contents Report, or the "Print contents report" bulk action): container-by-container item lists with optional summary table, photos, QR codes, tick boxes for packing/audits, and one-container-per-page. Use "Save as PDF" to keep a copy.
@@ -74,6 +74,10 @@ Features
 Upload the qr-storage-inventory folder to /wp-content/plugins/ (or upload the zip under Plugins → Add New → Upload Plugin) and activate it.
 
 == Changelog ==
+
+= 1.7.2 =
+* Fixed: the phone app didn't work offline. The Workbox files it needs were missing from the plugin since 1.6.0, so phones couldn't save their offline copy.
+* Fixed: another editor could still open or change a private box from the WordPress edit screen or a CSV import, and could see its share links in the app. Private boxes and members-only collections now apply there too.
 
 = 1.7.1 =
 * New app icon in the studio tools family: SI Storage now leads with an orange strip and has an orange glow behind its QR corner, so it is easy to tell apart from the other studio apps.

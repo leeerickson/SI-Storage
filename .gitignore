@@ -4,4 +4,5 @@ Thumbs.db
 node_modules/
 .idea/
 .vscode/
-vendor/
+# Composer's folder only; assets/vendor/ is shipped with the plugin.
+/vendor/

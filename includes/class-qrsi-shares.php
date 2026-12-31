@@ -45,7 +45,7 @@ class QRSI_Shares {
 
 	public static function revoke( $token ) {
 		$all = self::all();
-		if ( isset( $all[ $token ] ) ) {
+		if ( isset( $all[ $token ] ) && self::can_manage( $all[ $token ] ) ) {
 			unset( $all[ $token ] );
 			self::save( $all );
 			return true;
@@ -63,9 +63,17 @@ class QRSI_Shares {
 		return self::with_meta( $token, $all[ $token ] );
 	}
 
+	/** Whether the current user may list or turn off a share: not when it's for a box hidden from them. */
+	public static function can_manage( $s ) {
+		return 'container' !== $s['scope'] || ! get_post( $s['id'] ) || QRSI_Access::can_see( $s['id'] );
+	}
+
 	public static function list_active() {
 		$out = array();
 		foreach ( self::prune( self::all() ) as $token => $s ) {
+			if ( ! self::can_manage( $s ) ) {
+				continue;
+			}
 			$out[] = self::with_meta( $token, $s );
 		}
 		usort(

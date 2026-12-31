@@ -22,6 +22,7 @@ class QRSI_Access {
 	public static function init() {
 		add_action( 'init', array( __CLASS__, 'register' ), 5 );
 		add_action( 'pre_get_posts', array( __CLASS__, 'filter_admin_list' ) );
+		add_filter( 'map_meta_cap', array( __CLASS__, 'deny_hidden' ), 10, 4 );
 		add_action( self::TAX . '_add_form_fields', array( __CLASS__, 'term_fields_new' ) );
 		add_action( self::TAX . '_edit_form_fields', array( __CLASS__, 'term_fields_edit' ) );
 		add_action( 'created_' . self::TAX, array( __CLASS__, 'save_term_fields' ) );
@@ -100,6 +101,18 @@ class QRSI_Access {
 			return $user_id && ( $owner === $user_id || in_array( $user_id, self::members( $collection ), true ) );
 		}
 		return true;
+	}
+
+	/** Nobody can open, edit or delete a box they can't see, wherever WordPress asks (edit screen, import, trash). */
+	public static function deny_hidden( $caps, $cap, $user_id, $args ) {
+		if ( ! in_array( $cap, array( 'read_post', 'edit_post', 'delete_post', 'publish_post' ), true ) || empty( $args[0] ) ) {
+			return $caps;
+		}
+		$post = get_post( $args[0] );
+		if ( $post && QRSI_Container::POST_TYPE === $post->post_type && ! self::can_see( $post->ID, $user_id ) ) {
+			return array( 'do_not_allow' );
+		}
+		return $caps;
 	}
 
 	/** Keep only the box ids the current user may see. */

@@ -2,12 +2,12 @@
 /**
  * Plugin Name:       SI Storage
  * Description:       Know what's in every box. Give storage containers QR labels, scan them with your phone to see their contents, and manage everything from an installable phone app.
- * Version:           1.7.1
+ * Version:           1.7.2
  * Requires at least: 5.8
  * Requires PHP:      7.4
  * Author:            SI Storage
- * License:           GPL-2.0-or-later
- * License URI:       https://www.gnu.org/licenses/gpl-2.0.html
+ * License:           GPL-3.0-or-later
+ * License URI:       https://www.gnu.org/licenses/gpl-3.0.html
  * Text Domain:       qr-storage-inventory
  */
 
@@ -15,7 +15,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'QRSI_VERSION', '1.7.1' );
+define( 'QRSI_VERSION', '1.7.2' );
 define( 'QRSI_FILE', __FILE__ );
 define( 'QRSI_DIR', plugin_dir_path( __FILE__ ) );
 define( 'QRSI_URL', plugin_dir_url( __FILE__ ) );
