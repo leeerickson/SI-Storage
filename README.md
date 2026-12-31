@@ -12,7 +12,7 @@ A WordPress plugin for keeping track of what's in your storage boxes. Every box 
 
 ## Install
 
-1. Download this repository as a ZIP (**Code → Download ZIP**). The folder inside the ZIP must be named `qr-storage-inventory`; rename it if GitHub added `-main`.
+1. Download `si-storage-<version>.zip` from the [latest release](https://github.com/leeerickson/SI-Storage/releases/latest). (Not **Code → Download ZIP**: its folder has the wrong name for WordPress.)
 2. In WordPress go to **Plugins → Add New → Upload Plugin**, choose the ZIP and activate it.
 3. Open **SI Storage** in the WordPress menu. The full guide is under **SI Storage → Help**.
 
